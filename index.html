@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipEspañol 🃏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== TELA 1: HOME ==================== -->
+  <div id="screen-home" class="screen active">
+
+    <header class="home-header">
+      <h1>FlipEspañol 🃏</h1>
+      <p class="subtitle">Aprenda espanhol com flashcards e quizzes!</p>
+    </header>
+
+    <div class="home-section">
+      <div class="section-label">📚 Escolha uma Categoria</div>
+      <div class="category-grid" id="category-grid">
+        <!-- Gerado dinamicamente pelo script.js -->
+      </div>
+    </div>
+
+    <div class="home-section">
+      <div class="section-label">🎮 Modo de Jogo</div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btn-flashcard">🃏 Flashcard</button>
+        <button class="mode-btn" id="btn-quiz">✏️ Quiz</button>
+      </div>
+      <p class="mode-desc" id="mode-desc">
+        Veja a palavra, vire o card e marque se acertou ou errou.
+      </p>
+    </div>
+
+    <button class="start-btn" id="start-btn">Começar! 🚀</button>
+
+  </div>
+
+
+  <!-- ==================== TELA 2: JOGO ==================== -->
+  <div id="screen-game" class="screen">
+
+    <!-- Barra superior: voltar + categoria atual -->
+    <div class="game-topbar">
+      <button class="back-btn" id="back-btn">← Voltar</button>
+      <span class="game-cat-label" id="game-category-label">🌟 Todas</span>
+    </div>
+
+    <!-- Placar de acertos e erros -->
+    <div class="scoreboard">
+      <div class="score-item">
+        <span class="score-icon">✅</span>
+        <span class="score-num" id="score-correct">0</span>
+        <span class="score-text">Acertos</span>
+      </div>
+      <div class="score-sep"></div>
+      <div class="score-item">
+        <span class="score-icon">❌</span>
+        <span class="score-num" id="score-wrong">0</span>
+        <span class="score-text">Erros</span>
+      </div>
+    </div>
+
+    <!-- Barra de progresso -->
+    <div class="progress-wrap">
+      <span class="progress-label">
+        Card <span id="current">1</span> de <span id="total">40</span>
+      </span>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- ──────────── ÁREA FLASHCARD ──────────── -->
+    <div id="flashcard-area">
+
+      <div class="card-scene" id="card-scene">
+        <div class="card" id="card">
+
+          <!-- Frente: palavra em espanhol -->
+          <div class="card-face card-front">
+            <div class="card-emoji" id="card-emoji">🌟</div>
+            <div class="card-label">Espanhol</div>
+            <div class="card-word" id="spanish-word">Hola</div>
+            <div class="flip-hint">clique para revelar ↩</div>
+          </div>
+
+          <!-- Verso: tradução em português -->
+          <div class="card-face card-back">
+            <div class="card-emoji" id="card-emoji-back">🌟</div>
+            <div class="card-label back-label">Português</div>
+            <div class="card-word back-word" id="portuguese-word">Olá</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Botões que aparecem após virar o card -->
+      <div class="verdict-btns" id="verdict-buttons">
+        <button class="verdict-btn btn-wrong" id="btn-wrong">❌ Errei</button>
+        <button class="verdict-btn btn-correct" id="btn-correct">✅ Acertei</button>
+      </div>
+
+    </div>
+
+    <!-- ──────────── ÁREA QUIZ ──────────── -->
+    <div id="quiz-area">
+
+      <!-- Card mostrando a palavra em espanhol -->
+      <div class="quiz-card">
+        <div class="quiz-emoji" id="quiz-emoji">🌟</div>
+        <div class="card-label" style="color:#bbb">Espanhol</div>
+        <div class="quiz-word" id="quiz-word">Hola</div>
+      </div>
+
+      <!-- Campo de resposta -->
+      <div class="quiz-input-wrap">
+        <input
+          type="text"
+          id="quiz-input"
+          class="quiz-input"
+          placeholder="Digite a tradução em português..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+        />
+        <button class="verify-btn" id="verify-btn">Verificar ➜</button>
+      </div>
+
+      <!-- Feedback de certo/errado -->
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+
+      <!-- Botão próximo (aparece após verificar) -->
+      <button class="quiz-next-btn" id="quiz-next-btn">Próximo ➜</button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==================== TELA 3: RESULTADOS ==================== -->
+  <div id="screen-results" class="screen">
+    <div class="results-wrap">
+
+      <!-- Badge de classificação -->
+      <div class="classification-badge">
+        <div class="class-emoji" id="classification-emoji">🏆</div>
+        <div class="class-title" id="classification-title">Explorador</div>
+        <div class="class-msg" id="classification-message">Muito bem!</div>
+      </div>
+
+      <!-- Placar final: acertos / total / erros -->
+      <div class="final-stats">
+        <div class="final-stat">
+          <span class="final-num correct-num" id="results-correct">0</span>
+          <span class="final-label">Acertos</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-num total-num" id="results-total">0</span>
+          <span class="final-label">Total</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-num wrong-num" id="results-wrong">0</span>
+          <span class="final-label">Erros</span>
+        </div>
+      </div>
+
+      <!-- Lista de palavras para revisar (visível só se houver erros) -->
+      <div class="missed-section" id="missed-words-section">
+        <div class="missed-title">📝 Palavras para revisar:</div>
+        <div class="missed-list" id="missed-list"></div>
+      </div>
+
+      <!-- Ações pós-resultado -->
+      <div class="results-btns">
+        <button class="res-btn btn-retry" id="retry-missed-btn">🔁 Repetir Erros</button>
+        <button class="res-btn btn-restart" id="restart-btn">↩ Tentar Novamente</button>
+        <button class="res-btn btn-home" id="home-btn">🏠 Início</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

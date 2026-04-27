@@ -1,0 +1,739 @@
+/* =========================================
+   FlipEspañol v2 — Estilos
+   ========================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f64f59, #c471ed, #12c2e9);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  padding: 20px 16px 32px;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   SISTEMA DE TELAS
+   ========================================= */
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  gap: 18px;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+.screen.active { display: flex; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   TELA HOME
+   ========================================= */
+
+.home-header {
+  text-align: center;
+  color: white;
+  padding-top: 8px;
+}
+
+.home-header h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-shadow: 0 3px 14px rgba(0,0,0,0.25);
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.88;
+  margin-top: 6px;
+}
+
+/* Seções com glassmorphism */
+.home-section {
+  width: 100%;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 18px 18px 20px;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: white;
+  margin-bottom: 14px;
+}
+
+/* Grid de categorias */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.category-btn {
+  background: rgba(255,255,255,0.85);
+  border: 2.5px solid transparent;
+  border-radius: 14px;
+  padding: 12px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s ease;
+  font-family: 'Nunito', sans-serif;
+}
+
+.category-btn:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+}
+
+.category-btn.selected {
+  border-color: #764ba2;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(118,75,162,0.28);
+}
+
+.cat-emoji { font-size: 1.6rem; line-height: 1; }
+
+.cat-name {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #333;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.cat-count {
+  font-size: 0.62rem;
+  color: #999;
+  font-weight: 700;
+}
+
+/* Toggle de modo */
+.mode-toggle {
+  display: flex;
+  background: rgba(0,0,0,0.18);
+  border-radius: 50px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: white;
+  color: #764ba2;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+.mode-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.78);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+/* Botão iniciar */
+.start-btn {
+  width: 100%;
+  padding: 18px;
+  background: white;
+  color: #764ba2;
+  border: none;
+  border-radius: 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  transition: transform 0.18s, box-shadow 0.18s;
+  letter-spacing: 0.3px;
+}
+
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.28);
+}
+
+.start-btn:active { transform: translateY(0); }
+
+/* =========================================
+   TELA DE JOGO — TOPO
+   ========================================= */
+
+.game-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.back-btn:hover { background: rgba(255,255,255,0.35); }
+
+.game-cat-label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* Placar */
+.scoreboard {
+  width: 100%;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.score-icon { font-size: 1.3rem; line-height: 1; }
+
+.score-num {
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.score-num.bump {
+  animation: scoreBump 0.3s ease;
+}
+
+@keyframes scoreBump {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.score-text {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.score-sep {
+  width: 1px;
+  height: 44px;
+  background: rgba(255,255,255,0.28);
+}
+
+/* Barra de progresso */
+.progress-wrap { width: 100%; }
+
+.progress-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: white;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  background: rgba(255,255,255,0.28);
+  border-radius: 50px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: white;
+  height: 100%;
+  border-radius: 50px;
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   ÁREA FLASHCARD
+   ========================================= */
+
+#flashcard-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.card-scene {
+  width: 340px;
+  height: 230px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 24px;
+}
+
+.card.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.card-front { background: #ffffff; }
+
+.card-back {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  transform: rotateY(180deg);
+}
+
+.card-emoji { font-size: 3rem; line-height: 1; margin-bottom: 2px; }
+
+.card-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: #bbb;
+}
+
+.back-label { color: rgba(255,255,255,0.7); }
+
+.card-word {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #2d2d2d;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.back-word { color: white; }
+
+.flip-hint {
+  font-size: 0.72rem;
+  color: #ccc;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* Botões de veredicto (acertei / errei) */
+.verdict-btns {
+  display: none; /* Mostrado pelo JS após flip */
+  gap: 14px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.verdict-btn {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.btn-wrong   { background: #ff6b6b; color: white; }
+.btn-correct { background: #51cf66; color: white; }
+
+.verdict-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+}
+
+.verdict-btn:active { transform: translateY(0); }
+
+/* =========================================
+   ÁREA QUIZ
+   ========================================= */
+
+#quiz-area {
+  display: none; /* Mostrado pelo JS quando modo=quiz */
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.quiz-card {
+  background: white;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 340px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.quiz-emoji { font-size: 3rem; line-height: 1; }
+
+.quiz-word {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #2d2d2d;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.quiz-input-wrap {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  gap: 10px;
+}
+
+.quiz-input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 3px solid rgba(255,255,255,0.45);
+  border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.quiz-input:focus {
+  border-color: white;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+}
+
+.quiz-input:disabled { opacity: 0.65; }
+
+.verify-btn {
+  padding: 14px 18px;
+  background: white;
+  color: #764ba2;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.verify-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.quiz-feedback {
+  display: none; /* Mostrado pelo JS após verificar */
+  width: 100%;
+  max-width: 340px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  animation: feedbackPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes feedbackPop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.feedback-correct {
+  background: #d3f9d8;
+  color: #2f9e44;
+  border: 2px solid #69db7c;
+}
+
+.feedback-wrong {
+  background: #ffe3e3;
+  color: #c92a2a;
+  border: 2px solid #ff8787;
+}
+
+.quiz-next-btn {
+  display: none; /* Mostrado pelo JS após verificar */
+  padding: 14px 40px;
+  background: white;
+  color: #764ba2;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.quiz-next-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.25);
+}
+
+/* =========================================
+   TELA DE RESULTADOS
+   ========================================= */
+
+.results-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+/* Badge de classificação */
+.classification-badge {
+  width: 100%;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 24px;
+  padding: 30px 24px;
+  text-align: center;
+  animation: badgePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes badgePop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.class-emoji {
+  font-size: 4.5rem;
+  line-height: 1;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.class-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.class-msg {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.82);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* Stats finais */
+.final-stats {
+  width: 100%;
+  display: flex;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.final-stat {
+  flex: 1;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+.final-stat:last-child { border-right: none; }
+
+.final-num {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.correct-num { color: #69db7c; }
+.total-num   { color: white; }
+.wrong-num   { color: #ff8787; }
+
+.final-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Lista de erros para revisar */
+.missed-section {
+  display: none; /* Mostrado pelo JS se houver erros */
+  width: 100%;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 18px;
+  padding: 16px 18px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.missed-title {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  margin-bottom: 12px;
+}
+
+.missed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: white;
+  font-weight: 700;
+  gap: 8px;
+}
+
+.missed-arrow { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+
+/* Botões de resultado */
+.results-btns {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.res-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.res-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+}
+
+.res-btn:active { transform: translateY(0); }
+
+.btn-retry   { display: none; background: #ff6b6b; color: white; }
+.btn-restart { background: white; color: #764ba2; }
+.btn-home    { background: rgba(255,255,255,0.22); color: white; border: 2px solid rgba(255,255,255,0.38); }
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+
+@media (max-width: 400px) {
+  body { padding: 14px 12px 24px; }
+
+  .home-header h1 { font-size: 2rem; }
+
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .card-scene { width: 300px; height: 205px; }
+
+  .card-word, .quiz-word { font-size: 2rem; }
+
+  .class-emoji  { font-size: 3.5rem; }
+  .class-title  { font-size: 1.8rem; }
+  .final-num    { font-size: 2rem; }
+
+  .scoreboard   { gap: 18px; }
+}
